@@ -6,10 +6,27 @@ import tempfile
 import time
 
 
+def diagnostic_keys():
+    """Read guest state from the local tty without changing service state."""
+    commands = (
+        'cat /proc/uptime /sys/class/tty/ttyS0/port',
+        'udevadm info -q property /dev/ttyS0',
+        'systemctl show dev-ttyS0.device serial-getty@ttyS0.service systemd-udev-trigger.service ldconfig.service -p Id -p ActiveState -p SubState -p ActiveEnterTimestampMonotonic --no-pager',
+        'systemctl is-active NetworkManager systemd-networkd chronyd systemd-timesyncd',
+        'systemctl --failed --no-pager',
+    )
+    keys = {' ': 'spc', '/': 'slash', '-': 'minus', '.': 'dot', '@': 'shift-2'}
+    for command in commands:
+        for char in command:
+            yield keys.get(char, 'shift-' + char.lower() if char.isupper() else char)
+        yield 'ret'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('iso', type=Path)
     parser.add_argument('--firmware', type=Path, default=Path('/usr/share/edk2/x64/OVMF.4m.fd'))
+    parser.add_argument('--diagnose', action='store_true', help='type read-only probes into guest tty1')
     args = parser.parse_args()
     if not args.iso.is_file() or not args.firmware.is_file():
         parser.error('missing image or firmware')
@@ -53,6 +70,20 @@ def main():
                     raise SystemExit('unexpected service started during fallback')
             if not (directory / 'console.png').is_file():
                 raise SystemExit('missing screenshot')
+            if args.diagnose:
+                count = 0
+                for key in diagnostic_keys():
+                    send('sendkey ' + key + ' 30')
+                    time.sleep(0.1 if key != 'ret' else 2)
+                    if key == 'ret':
+                        count += 1
+                        if count == 2:
+                            send('screendump device.png -f png')
+                time.sleep(4)
+                send('screendump diagnostic.png -f png')
+                time.sleep(3)
+                if not all((directory / name).is_file() for name in ('device.png', 'diagnostic.png')):
+                    raise SystemExit('missing diagnostic capture')
             print('Offline entry booted. Inspect console.png and guest journal.')
         finally:
             if guest.poll() is None:
