@@ -1,0 +1,20 @@
+#!/bin/bash
+# Probe as the live user, never as root on the session bus.
+set -eu
+export XDG_RUNTIME_DIR=/run/user/1000
+export DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus
+while :; do
+    if [[ -S $XDG_RUNTIME_DIR/bus ]] &&
+        busctl --user --auto-start=no call org.kde.KWin /KWin org.freedesktop.DBus.Peer Ping &&
+        busctl --user --auto-start=no call org.kde.plasmashell /PlasmaShell org.freedesktop.DBus.Peer Ping; then
+        for sock in "$XDG_RUNTIME_DIR"/wayland-*; do
+            [[ -S $sock ]] || continue
+            if WAYLAND_DISPLAY="${sock##*/}" QT_QPA_PLATFORM=wayland kscreen-doctor -o |
+                    sed -E 's/\x1B\[[0-9;]*m//g' | grep -qw 'enabled'; then
+                echo NEMESIS_PLASMA_WAYLAND_READY
+                exit 0
+            fi
+        done
+    fi
+    sleep 3
+done

@@ -35,7 +35,7 @@ class Workstation(unittest.TestCase):
                 stage(dest)
             units = dest / 'airootfs/etc/systemd/system'
             self.assertEqual({p.name for p in (units / 'multi-user.target.wants').iterdir()},
-                             {'chronyd.service', 'NetworkManager.service', 'nemesis-ready.service'})
+                             {'chronyd.service', 'NetworkManager.service', 'nemesis-ready.service', 'nemesis-desktop-check.service'})
             self.assertFalse((dest / 'airootfs/etc/shadow').exists())
             self.assertIn('systemd.gpt_auto=0', (dest / 'grub/grub.cfg').read_text())
             self.assertEqual((dest / "grub/grub.cfg").read_text().count("systemd.firstboot=no"), 2)

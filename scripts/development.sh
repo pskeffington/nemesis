@@ -7,6 +7,7 @@ cd "$(dirname "$0")/.."
 [[ -z $(git status --porcelain) ]]
 bash scripts/validate.sh
 mkdir -p .build/source out
+umask 022
 git rev-parse HEAD >out/revision
 git archive HEAD archiso scripts services profiles packages | tar -xf - -C .build/source
 bash scripts/bootstrap.sh

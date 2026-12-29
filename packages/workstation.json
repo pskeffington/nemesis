@@ -3,17 +3,73 @@
   "architecture": "x86_64",
   "snapshot": "2026/12/28",
   "image": {
-    "base": ["base", "linux", "mkinitcpio", "mkinitcpio-archiso"],
-    "recovery": ["btrfs-progs", "cryptsetup", "dosfstools", "e2fsprogs"],
-    "network": ["networkmanager", "chrony", "nfs-utils"]
+    "base": [
+      "base",
+      "linux",
+      "mkinitcpio",
+      "mkinitcpio-archiso"
+    ],
+    "recovery": [
+      "btrfs-progs",
+      "cryptsetup",
+      "dosfstools",
+      "e2fsprogs"
+    ],
+    "network": [
+      "networkmanager",
+      "chrony",
+      "nfs-utils"
+    ],
+    "desktop": [
+      "plasma-desktop",
+      "plasma-nm",
+      "konsole",
+      "fish",
+      "pipewire",
+      "wireplumber",
+      "wl-clipboard",
+      "plasma-workspace",
+      "kwin",
+      "mesa",
+      "pipewire-pulse",
+      "xdg-desktop-portal-kde",
+      "xorg-xwayland",
+      "ttf-dejavu",
+      "noto-fonts-emoji",
+      "kscreen",
+      "breeze",
+      "polkit-kde-agent"
+    ]
   },
   "optional": {
-    "desktop": ["plasma-desktop", "plasma-nm", "konsole", "fish", "pipewire", "wireplumber", "wl-clipboard", "deskflow"],
-    "radeon": ["mesa", "vulkan-radeon"],
-    "engineering": ["git", "gcc", "make", "python", "nodejs", "npm", "rust", "podman"],
-    "research": ["r", "sqlite", "jupyterlab"],
-    "communications": ["weechat"],
-    "ai": ["ollama"],
-    "radio": ["rtl-sdr", "gnuradio"]
+    "radeon": [
+      "vulkan-radeon"
+    ],
+    "engineering": [
+      "git",
+      "gcc",
+      "make",
+      "python",
+      "nodejs",
+      "npm",
+      "rust",
+      "podman"
+    ],
+    "research": [
+      "r",
+      "sqlite",
+      "jupyterlab"
+    ],
+    "communications": [
+      "weechat",
+      "deskflow"
+    ],
+    "ai": [
+      "ollama"
+    ],
+    "radio": [
+      "rtl-sdr",
+      "gnuradio"
+    ]
   }
 }

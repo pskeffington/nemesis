@@ -47,10 +47,11 @@ def stage(destination):
     shutil.copyfile(GENERATED, destination / 'packages.x86_64')
     units = destination / 'airootfs/etc/systemd/system'
     shutil.copyfile(ROOT / 'services/nemesis-ready.service', units / 'nemesis-ready.service')
+    shutil.copyfile(ROOT / 'services/nemesis-desktop-check.service', units / 'nemesis-desktop-check.service')
     wants = units / 'multi-user.target.wants'
     wants.mkdir()
-    for name in ('NetworkManager', 'chronyd', 'nemesis-ready'):
-        base = '/etc' if name == 'nemesis-ready' else '/usr/lib'
+    for name in ('NetworkManager', 'chronyd', 'nemesis-ready', 'nemesis-desktop-check'):
+        base = '/etc' if name.startswith('nemesis-') else '/usr/lib'
         (wants / f'{name}.service').symlink_to(f'{base}/systemd/system/{name}.service')
     generators = units.parent / 'system-generators'
     generators.mkdir()

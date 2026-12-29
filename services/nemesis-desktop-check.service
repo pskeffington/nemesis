@@ -1,0 +1,13 @@
+[Unit]
+Description=Verify live Plasma Wayland session
+After=nemesis-ready.service
+Requires=nemesis-ready.service
+ConditionKernelCommandLine=!nemesis.offline=1
+
+[Service]
+User=nemesis
+Type=exec
+ExecStart=/usr/bin/bash /usr/local/lib/nemesis/check-desktop
+RuntimeMaxSec=12min
+StandardOutput=journal+console
+StandardError=journal
