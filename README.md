@@ -19,6 +19,8 @@ starts Plasma Wayland. The original 0.2.0 offline entry still starts systemd-net
 and reproducibility limits](verification/PLASMA.md). The earlier 0.1.0
 console remains a separate historical artifact. Neither contains an installer.
 
+See the [corrected build comparison and virtual boot results](verification/CLEAN_PAIR.md) for the current candidate and physical testing holds.
+
 ## Previous builds
 
 The [Intel](https://github.com/pskeffington/nemesis/actions/runs/44610122687) and [Air](https://github.com/pskeffington/nemesis/actions/runs/44612684836) build records concern earlier images. Mac, Air, Operator and separate rescue targets are retired from active planning. Previous selectors, workflows and fixtures are archived under history/editions outside active discovery. Their results cannot close workstation gates.

@@ -2,6 +2,9 @@
 
 ## 0.2.0 development • 2026-12-29
 
+- Pinned ISO directory timestamps after [the clean pair comparison](verification/CLEAN_PAIR.md).
+- Added SBAT tracing and read-only guest serial diagnostics.
+
 - Added Plasma Wayland, private session home and four workspace defaults.
 - Verified the live desktop probe on both independently built UEFI images.
 - Added a normalized EROFS comparison, targeted cache exclusion and gate reviews.

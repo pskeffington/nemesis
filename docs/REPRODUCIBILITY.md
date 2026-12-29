@@ -42,3 +42,25 @@ install root and the current reviewed EROFS parameters. It refuses to overwrite
 an earlier result. Check both exit codes, compare recheck.erofs digests and
 inspect the recorded exclusion. This experiment cannot substitute for
 another two full clean builds of the corrected revision.
+
+## ISO directory times
+
+Archiso 92 uses the source epoch for the volume time. Individual ISO
+directory records can still use staging times. Our isolated builder adds
+`--set_all_file_dates` in the verbose mkisofs invocation only. This uses
+UTC and requires SOURCE_DATE_EPOCH. An incompatible invocation fails closed.
+
+For an authorized retained-tree experiment run
+`bash scripts/recheck-iso.sh WORKTREE` from the tools checkout for each
+trusted local Archiso 92 Plasma tree. It verifies the original, requires
+a new out/repack directory and repeats only final mastering. Compare the
+new ISOs with sha256sum and cmp. Keep the original checksums and boot
+evidence separate. Re-review the replay arguments on any profile or tool
+change. See [the clean pair report](../verification/CLEAN_PAIR.md).
+
+For SBAT investigation use
+`python3 scripts/audit_sbat.py ISO BUILDER_ROOT BUILD_LOG` with the matching
+complete verbose log, package cache, binutils, mtools, bsdtar and xorriso.
+The audit compares the two optical EFI files to the appended ESP and checks
+each embedded section against the builder's package. Read the warnings even
+when file identity passes. Log provenance must be established separately.
