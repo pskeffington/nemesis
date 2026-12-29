@@ -1,3 +1,5 @@
+> Historical edition record. Use [workstation instructions](../docs/DEVELOPMENT_ISO.md) for the active build.
+
 # CI-only Docker ISO build validation
 
 **User authorization, 2026-11-19:** use Docker to validate the **Nemesis x86_64 Intel ISO build** while continuing repository-side development. This is a **narrow exception** to the repository-only, source-test default. No user's Garuda/Linux workstation, Mac, SSH, firmware, disks, USB devices or physical hardware is touched.

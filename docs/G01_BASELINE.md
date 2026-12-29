@@ -2,7 +2,7 @@
 
 Systems engineer, source 6a48482779c1608a7cb500a69cb3ff1be9244626. Reproduce with
 `python3 scripts/baseline.py "$HOME" | diff -u verification/g01.json -`.
-Rules apply per item in the two operator-supplied archives. Only grouped decisions
+Both archives are verified. Rules classify G01 rows individually and the table reconciles G02 observations. Only grouped decisions
 leave the workstation. Verified 31 G01 and 24 G02 manifest entries. G01 inventory
 summary is covered only by the outer digest. These are inventory backups, not data
 restores. R1 observed a root snapshot with separate home, service storage and EFI

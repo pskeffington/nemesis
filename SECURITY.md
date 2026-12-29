@@ -3,7 +3,7 @@
 The repository contains experimental operating-system source and build scripts. No general-purpose Nemesis release is currently approved.
 
 ## Boundaries
-- All ISO assembly runs with elevated privileges on a **trusted** x86_64 Arch-family build host. Inspect scripts and Git changes before sudo.
+- Use a trusted x86_64 Arch-family build host. The development builder maps root inside subordinate user namespaces. Review scripts and Git changes before execution and never run the development driver with host sudo.
 - Never flash a guessed disk device or automatically change Apple T2 Startup Security Utility, EFI firmware, APFS volumes or Mac partitions.
 - No unsigned package feeds (`SigLevel = Never`), default remote-login credentials, bundled proprietary firmware or unauthorized Apple redistributables in release profiles.
 - Research and logs must be sanitized before publication; omit serials, MAC addresses, local network names, credentials, private keys, personal details and raw captures.

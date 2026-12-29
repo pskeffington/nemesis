@@ -1,3 +1,5 @@
+> Historical edition record. Use [workstation instructions](../docs/DEVELOPMENT_ISO.md) for the active build.
+
 # Single workstation package contract
 
 Only `workstation` is planned for deployment. [Architecture](ARCHITECTURE.md) governs package selection. [G02](../ROADMAP.md) requires one manifest and one build path. Existing `spec/editions.json` and related checks describe legacy implementations pending that migration. Do not add new editions.

@@ -1,6 +1,6 @@
 # Nemesis workstation roadmap
 
-Only the existing older x86_64 Arch workstation is in scope. **[G00 inventory](docs/G00_WORKSTATION.md) accepted on 2026-12-28. G01 is open. G02–G09 remain gated.** Complete gates in order. Drafting later specifications is permitted. Earlier ISO builds and open edition issues confer no acceptance.
+Only the existing older x86_64 Arch workstation is in scope. **[G00 inventory](docs/G00_WORKSTATION.md) accepted on 2026-12-28. G01 inventory review passed. G02 has local evidence. Hosted checks and G03–G09 acceptance remain pending.** Complete gates in order. Drafting later specifications is permitted. Earlier ISO builds and open edition issues confer no acceptance.
 
 | Gate | Accountable role | Required evidence and pass condition |
 | --- | --- | --- |
@@ -20,3 +20,15 @@ Only the existing older x86_64 Arch workstation is in scope. **[G00 inventory](d
 For each gate record owner, reviewer, UTC date, commit, environment, commands, expected and observed results, redacted evidence links, defects and rollback outcome. Use pending, blocked, failed or accepted. A failed check stops progression. Restore the last accepted state and rerun affected checks after correction. A changed manifest invalidates downstream evidence affected by the change.
 
 G03–G07 may use an authorized reversible staging configuration before image assembly. G08 tests the resulting artifact. Only G09 establishes physical deployment. [Execution approval](codex/HANDOFF_CONTRACT.md) is separate from technical acceptance.
+
+
+## Development directive mapping
+
+Keep the existing gates and dependencies. Host G02 service passes feed G01.
+The requested minimal architecture and one build belong to G02. Performance
+remains G03. Deskflow and local input belong to G04. Ethernet, Pi-hole, Chrony,
+Heimdall, LabChat, DOT, Git and Archive belong to G05. Engineering, AI, SDR,
+ADS-B and tar1090 are optional G06 work. Review Pi key brokerage and USB fallback
+under G07 before any deployment. Two clean Archiso builds and virtual desktop
+and recovery tests remain G08. G09 requires separate physical approval.
+A development console experiment does not advance the later acceptance gates.

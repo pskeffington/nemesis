@@ -1,3 +1,5 @@
+> Historical edition record. Use [workstation instructions](docs/DEVELOPMENT_ISO.md) for the active build.
+
 # Nemesis Codex kickoff — current repository-only phase
 
 **Current operating mode: `REPO_FOUNDATION`. Do not execute Linux-machine or Mac-side commands.**
