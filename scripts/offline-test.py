@@ -44,12 +44,13 @@ def main():
             wait_for(b'NEMESIS_UEFI_LIVE_READY', 750)
             wait_for(b'Multi-User System', 90)
             time.sleep(15)
+            send('screendump console.png -f png')
+            time.sleep(3)
             for line in serial.read_bytes().splitlines():
                 if b'Started' in line and (b'Verify live Plasma' in line or
-                                          b'Network Management' in line or b'NTP client/server' in line):
+                                          b'Network Management' in line or b'Network Manager' in line or
+                                          b'Network Time Synchronization' in line or b'NTP client/server' in line):
                     raise SystemExit('unexpected service started during fallback')
-            send('screendump console.png -f png')
-            time.sleep(2)
             if not (directory / 'console.png').is_file():
                 raise SystemExit('missing screenshot')
             print('Offline entry booted. Inspect console.png and guest journal.')

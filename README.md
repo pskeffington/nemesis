@@ -9,13 +9,15 @@ Nemesis targets one machine, the existing older x86_64 Arch workstation. One pac
 - [Foundation plan](docs/FOUNDATION_PRIORITY_PLAN.md) defines the next repository work.
 - [Execution handoff](codex/HANDOFF_CONTRACT.md) separates review from machine access.
 
-## Development console
+## Development image
 
 See [local build and verification](docs/DEVELOPMENT_ISO.md),
 [the implementation map](ARCHITECTURE.md), [G01 decisions](docs/G01_BASELINE.md)
 and [sanitized evidence](verification/STATUS.md). Run `bash scripts/validate.sh`
-for offline checks. Only the workstation profile is active. The first image
-is a disposable UEFI console without an installer or desktop.
+for offline checks. Only the workstation profile is active. The 0.2.0 candidate
+starts Plasma Wayland. The original 0.2.0 offline entry still starts systemd-networkd. Use the corrected menu for console testing. See [guest results
+and reproducibility limits](verification/PLASMA.md). The earlier 0.1.0
+console remains a separate historical artifact. Neither contains an installer.
 
 ## Previous builds
 

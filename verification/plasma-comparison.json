@@ -1,0 +1,34 @@
+{
+  "builds": [
+    {
+      "revision": "063e02b694c2b14d794ebc809a0af77055f2b741",
+      "iso": "25f9f7f2fff953bd742e3df63de5c5ec805618ab5b708a29d4423297832f94bd",
+      "components": {
+        "arch/pkglist.x86_64.txt": "e9f991920b8beaa19e5b5fc2cd34e757258f76fc6ef8365c7555e4019e37a224",
+        "arch/boot/x86_64/vmlinuz-linux": "9a11541559fae300004c654b53be8e4ce95555870b36f5068267eb94cad45d19",
+        "arch/boot/x86_64/initramfs-linux.img": "1b9d3f81f23c977010d770470a74588c1a640d7710793b449d14cae07c359f64",
+        "arch/x86_64/airootfs.erofs": "dfb3d675423ce3aeac676e29a910908086c7f1cc6a0ef8879b155b85eaff723c",
+        "boot/grub/grub.cfg": "4d903c0375f4e9dd1f2c49ae098e15c878c99b2c4a0b9d8b48effaf06abc6752",
+        "EFI/BOOT/BOOTx64.EFI": "9717b75a13512d3e41796593459d8c6700636a5adaaa150f70d67b81fdf6a14b"
+      },
+      "inventory": "4e0c6e03bea19566984b2cc77255e3849f183ffa0ee29e7087d323258cd43fc1",
+      "entries": 169498
+    },
+    {
+      "revision": "063e02b694c2b14d794ebc809a0af77055f2b741",
+      "iso": "ac935ffdb04de0e8e163e9aaf801b2b8cb1554897eaae043e2a70667ee748a24",
+      "components": {
+        "arch/pkglist.x86_64.txt": "e9f991920b8beaa19e5b5fc2cd34e757258f76fc6ef8365c7555e4019e37a224",
+        "arch/boot/x86_64/vmlinuz-linux": "9a11541559fae300004c654b53be8e4ce95555870b36f5068267eb94cad45d19",
+        "arch/boot/x86_64/initramfs-linux.img": "1b9d3f81f23c977010d770470a74588c1a640d7710793b449d14cae07c359f64",
+        "arch/x86_64/airootfs.erofs": "df76bfffe9a49030e5345c5d51105b67bb05d760592eca13a8d705789a53e5ae",
+        "boot/grub/grub.cfg": "4d903c0375f4e9dd1f2c49ae098e15c878c99b2c4a0b9d8b48effaf06abc6752",
+        "EFI/BOOT/BOOTx64.EFI": "9717b75a13512d3e41796593459d8c6700636a5adaaa150f70d67b81fdf6a14b"
+      },
+      "inventory": "788f691a13f05ed4924693083d5055ce5ca454c857805ec5f9641adb2ba0b45e",
+      "entries": 169498
+    }
+  ],
+  "identical_iso": false,
+  "equal_inventory": false
+}

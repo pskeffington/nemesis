@@ -17,6 +17,8 @@ class Desktop(unittest.TestCase):
         menu = (ROOT / 'archiso/grub/grub.cfg').read_text()
         self.assertEqual(menu.count('nemesis.offline=1'), 1)
         self.assertIn('systemd.mask=NetworkManager.service', menu)
+        for unit in ("systemd-networkd.service", "systemd-networkd.socket", "systemd-timesyncd.service"):
+            self.assertEqual(menu.count("systemd.mask=" + unit), 1)
         hook = ROOT / 'archiso/airootfs/etc/profile.d/nemesis.sh'
         self.assertIn('! grep -qw', hook.read_text())
         result = subprocess.run(['bash', '-c', '. "$1"; echo survived', 'bash', str(hook)],
