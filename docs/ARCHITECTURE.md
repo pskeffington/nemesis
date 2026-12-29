@@ -8,14 +8,14 @@ The sole target is the older x86_64 Arch workstation. The installed system suppl
 
 G00 records hardware capabilities. G01 records the working configuration. G02 reconciles both into one reviewed workstation manifest and a versioned configuration tree. Group packages by function within the manifest. Generate the image package list and installed-state checks from that source. Record the exact resolved versions, repository snapshot, build tools, configuration hashes and any recovery-only utilities. Reject conflicting providers, duplicate entries and unreviewed external packages.
 
-Prefer signed Arch packages. Review provenance, licensing and update ownership for exceptions. Keep credentials, model weights, host addresses and user data outside the image. Supply machine-specific settings during authorized provisioning. Preserve the current filesystem and a bootable fallback. Linux LTS and Plasma Wayland are candidates pending GPU, input sharing and suspend checks.
+Prefer signed Arch packages. Review provenance, licensing and update ownership for exceptions. Keep credentials, model weights, host addresses and user data outside the image. Supply machine-specific settings during authorized provisioning. Preserve the current filesystem and a bootable fallback. Use the [reported Garuda baseline](G00_WORKSTATION.md) to compare kernel and desktop changes. Retain Zen as the reference for any LTS comparison. Test Plasma Wayland with the reported Radeon display mode, input sharing and suspend before selecting defaults.
 
 ## Runtime ownership
 
 | Owner | Responsibilities | Failure behavior |
 | --- | --- | --- |
 | System services | NetworkManager, Chrony, Heimdall daemon, hardware monitoring and Archive automount | Boot without lab connectivity. Display stale telemetry and unsynchronized time explicitly. |
-| Graphical session | Plasma, Bash in Konsole, shared keyboard and clipboard, WeeChat and workspace restore | Start once per login without prompts. Retain local input and visible failure notices. |
+| Graphical session | Plasma, fish in Konsole (reference session), shared keyboard and clipboard, WeeChat and workspace restore | Start once per login without prompts. Retain local input and visible failure notices. |
 | Compute service | Qwen runtime for the Pi gateway, GPU access and bounded job concurrency | Report unavailable acceleration. Keep the desktop responsive and reject work beyond capacity. |
 | On demand | Rust, Python, C/C++, Node.js, Codex, Git, Podman, Kubernetes client, R, SQL, JupyterLab, Quarto and LaTeX | Launch heavy applications only when requested. Preserve local work during outages. |
 

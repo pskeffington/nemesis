@@ -1,6 +1,6 @@
 # Nemesis workstation roadmap
 
-Only the existing older x86_64 Arch workstation is in scope. **G00 is pending. G01–G09 are blocked by their predecessors.** Complete gates in order. Drafting later specifications is permitted. Earlier ISO builds and open edition issues confer no acceptance.
+Only the existing older x86_64 Arch workstation is in scope. [Partial G00 inventory](docs/G00_WORKSTATION.md) received. **G00 acceptance is pending. G01–G09 are blocked by their predecessors.** Complete gates in order. Drafting later specifications is permitted. Earlier ISO builds and open edition issues confer no acceptance.
 
 | Gate | Accountable role | Required evidence and pass condition |
 | --- | --- | --- |
