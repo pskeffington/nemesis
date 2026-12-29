@@ -9,6 +9,7 @@ if compgen -G '/output/*.iso' >/dev/null; then exit 1; fi
 grep -qx '  setup=chroot_setup' /usr/bin/pacstrap
 grep -qx 'unshare_setup() {' /usr/bin/pacstrap
 mkdir /run/tools
+install -m 755 scripts/iso-dates.sh /run/tools/xorriso
 sed 's/^  setup=chroot_setup$/  setup=unshare_setup/' /usr/bin/pacstrap >/run/tools/pacstrap
 chmod 755 /run/tools/pacstrap
 export PATH=/run/tools:/usr/bin
