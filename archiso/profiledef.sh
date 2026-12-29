@@ -11,5 +11,5 @@ buildmodes=('iso')
 bootmodes=('uefi.grub')
 pacman_conf="pacman.conf"
 airootfs_image_type="erofs"
-airootfs_image_tool_options=('-zlzma,109' -E 'ztailpacking')
+airootfs_image_tool_options=('-zlzma,109' -E 'ztailpacking' '--exclude-path=var/cache/ldconfig/aux-cache' '--workers=2' '-T1798416000' '--all-time')
 file_permissions=()

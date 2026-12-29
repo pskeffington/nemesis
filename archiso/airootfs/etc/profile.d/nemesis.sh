@@ -1,3 +1,4 @@
+# shellcheck shell=sh
 # Start only on the disposable local live session. Leave offline mode at tty1.
 if [ "$(id -un)" = nemesis ] && [ "$(tty)" = /dev/tty1 ] &&
    [ -d /run/archiso ] && [ -z "${WAYLAND_DISPLAY:-}" ] &&
