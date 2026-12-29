@@ -39,10 +39,17 @@ The PCI description covers RX 9050 and 9060 XT. The earlier desktop report suppl
 | 372.6 GiB NVMe | One 372.6 GiB ext4 partition |
 | zram | 31.3 GiB swap device |
 
-Preserve both disks and the existing encryption layout. Mount roles, EFI partition use and bootloader are unconfirmed. Do not assign the NVMe to scratch based on capacity alone.
+Preserve both disks and the existing encryption layout. The NVMe mount role remains unknown. Do not assign it to scratch based on capacity alone.
+
+## Boot and input evidence · 2026-12-28
+
+- findmnt and lsblk agree on device 8:1. The 300 MiB VFAT partition /dev/sda1 is mounted at /boot/efi. Root and /home use Btrfs subvolumes /@ and /@home respectively. No separate /boot mount was reported.
+- bootctl reports GRUB 2.16 and Secure Boot disabled. efibootmgr reports BootCurrent 0000 and BootOrder 0000,0003,0004.
+- Both /EFI/Garuda/grubx64.efi and /EFI/boot/bootx64.efi exist on the mounted EFI partition. The capture omitted the Boot0000 entry because the awk condition evaluated 0000 as false. File presence cannot identify the selected path.
+- The G502 HERO mouse and keyboard interfaces and both DasKeyboard events show hid-generic and usbhid bindings through USB and xhci_hcd in sysfs. The loaded module list alone does not establish device ownership.
 
 ## Acceptance pending
 
-All [G00](../ROADMAP.md) hardware categories have operator evidence. Confirm the boot path and local input driver bindings before kernel selection. Independent completeness and redaction review remains open. Driver binding alone does not verify connectivity or inference acceleration.
+Independent evidence review passed hardware coverage and redaction. The remaining [G00](../ROADMAP.md) check is to capture the active firmware entry's EFI path and reconcile it with the file inventory. Keep kernel selection pending. Driver binding alone does not verify connectivity or inference acceleration.
 
-Confirm the display mode on the candidate build at G04. Benchmark the actual inference backend at G06. RADV reporting alone cannot establish Qwen acceleration. Submit the completed inventory for redaction and independent review under [G00](../ROADMAP.md).
+Confirm the display mode on the candidate build at G04. Benchmark the actual inference backend at G06. RADV reporting alone cannot establish Qwen acceleration.
