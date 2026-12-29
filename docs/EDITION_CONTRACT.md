@@ -1,4 +1,11 @@
-# Nemesis edition and package-layer contract
+# Single workstation package contract
+
+Only `workstation` is planned for deployment. [Architecture](ARCHITECTURE.md) governs package selection. [G02](../ROADMAP.md) requires one manifest and one build path. Existing `spec/editions.json` and related checks describe legacy implementations pending that migration. Do not add new editions.
+
+## Historical implementation reference
+
+The following material documents earlier validators only. All former priorities and execution directions are superseded.
+
 
 **Current phase: repository-only foundation engineering.** This specification is a planning and source-validation artifact, **not** a build-time input to `mkarchiso`. No hardware support, boot success, installer behavior or image release is implied.
 

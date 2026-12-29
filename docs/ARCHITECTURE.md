@@ -1,65 +1,39 @@
-# Nemesis architecture — Mac-first
+# Nemesis workstation architecture
 
-**Current authority: repository foundation only.** See [F00–F06 priority plan](FOUNDATION_PRIORITY_PLAN.md), [declarative edition contract](EDITION_CONTRACT.md) and [future Codex handoff](../codex/HANDOFF_CONTRACT.md). This architecture illustrates *future* build/boot flow, not an instruction to execute it now. The JSON edition model is not yet wired to the builder.
+## Deployment boundary
 
-## Architecture choice
+The sole target is the older x86_64 Arch workstation. The installed system supplies the baseline. The planned ArchISO image provisions or recovers that same profile. Recovery must allow inspection without writing to internal disks. There is no second edition, hardware matrix or headless release.
 
-Nemesis is a distribution assembled from official Arch Linux packages using the **installed ArchISO releng profile** as a controlled upstream base. We keep only the Nemesis package delta, file overlay, reproducible preparation script and build policy in this repository.
+## Build contract
 
-```text
-Arch/Garuda x86_64 build host
-  + official archiso releng (copied; upstream untouched)
-  + profiles/mac-intel/packages.x86_64
-  + profiles/mac-intel/airootfs/
-  + scripts/prepare-profile.sh
-  -> staged archiso profile
-  -> mkarchiso
-  -> Nemesis Intel Mac ISO + SHA-256
-  -> UEFI VM gate
-  -> external-boot physical Mac gate
-  -> later graphical/installed-system gate
-```
+G00 records hardware capabilities. G01 records the working configuration. G02 reconciles both into one reviewed workstation manifest and a versioned configuration tree. Group packages by function within the manifest. Generate the image package list and installed-state checks from that source. Record the exact resolved versions, repository snapshot, build tools, configuration hashes and any recovery-only utilities. Reject conflicting providers, duplicate entries and unreviewed external packages.
 
-### Platform 1: Intel Mac (without T2) — active
-- x86_64 architecture, Apple UEFI, stock Arch kernel and early live shell.
-- First iteration uses the upstream releng bootloader and Arch installer; no custom partitioner or automatic installation.
-- Additional official packages provide Intel microcode, Linux firmware, networking and read-only device inventory.
-- Identify Broadcom Wi-Fi by PCI ID before choosing a driver; support is model-specific.
-- Graphics, audio, trackpad, camera, suspend, fan control and power profiles require real-device tests.
-- Prefer working, maintainable defaults over AUR drivers or unreviewed kernel tweaks.
+Prefer signed Arch packages. Review provenance, licensing and update ownership for exceptions. Keep credentials, model weights, host addresses and user data outside the image. Supply machine-specific settings during authorized provisioning. Preserve the current filesystem and a bootable fallback. Linux LTS and Plasma Wayland are candidates pending GPU, input sharing and suspend checks.
 
-### Platform 2: Intel Mac with T2 — separate design lane
-- T2 models may require a patched kernel and extra drivers to make internal keyboard, trackpad, audio and wireless devices work.
-- T2 firmware workflows can require files obtained locally from macOS; do not commit or distribute them.
-- T2 secure-boot/external-media settings are a documented, user-controlled precondition, never modified by the ISO.
-- Scope an isolated T2 image only after kernel provenance, licensing, build and hardware safety review.
+## Runtime ownership
 
-### Platform 3: Apple Silicon — separate ARM64 boot lane
-- M-series Macs do not boot this x86_64 ISO. They require Apple Silicon platform boot and device support.
-- Follow Asahi upstream support matrices; do not adapt x86_64 boot entries by renaming them.
-- Before writing ARM64 packaging, document supported SoCs, kernel, bootloader, device trees, graphics, installer and firmware responsibilities.
-- No ARM64 artifact is promised in phase 1.
+| Owner | Responsibilities | Failure behavior |
+| --- | --- | --- |
+| System services | NetworkManager, Chrony, Heimdall daemon, hardware monitoring and Archive automount | Boot without lab connectivity. Display stale telemetry and unsynchronized time explicitly. |
+| Graphical session | Plasma, Bash in Konsole, shared keyboard and clipboard, WeeChat and workspace restore | Start once per login without prompts. Retain local input and visible failure notices. |
+| Compute service | Qwen runtime for the Pi gateway, GPU access and bounded job concurrency | Report unavailable acceleration. Keep the desktop responsive and reject work beyond capacity. |
+| On demand | Rust, Python, C/C++, Node.js, Codex, Git, Podman, Kubernetes client, R, SQL, JupyterLab, Quarto and LaTeX | Launch heavy applications only when requested. Preserve local work during outages. |
 
-## Distribution layers (longer term)
-1. **core:** trusted Arch packages, UEFI boot, kernel, filesystem, networking, package management, recovery.
-2. **mac-hardware:** model-specific drivers, firmware policy, trackpad, Wi-Fi, media, thermals, battery and suspend.
-3. **desktop:** accessible KDE/Wayland experience, HiDPI scaling, installer and recovery tooling.
-4. **operator modules:** optional RF/SDR, networking/security and engineering toolsets drawn from separately maintained manifests.
+## Lab interfaces
 
-Release channels must keep the core install small. Hardware-specific components should be conditionally enabled based on **verified device identifiers**, not Mac marketing year alone.
+The Pi hosts the agent gateway and LabChat. Preserve DOT integration through the existing communications path. The Mac mini hosts Git. The MacBook shares input with the workstation. Chrony consumes the lab time service. Use configured endpoints and authenticated connections. Keep inbound SSH disabled by default and restrict inference to approved clients.
 
-## Security and packaging policy
-- Never enable SSH with default credentials in a release ISO.
-- Use Arch package signatures and pinned evidence for each generated build; verify third-party code before use.
-- No firmware extraction, disk repartition, bootloader changes or macOS security setting mutations in build scripts.
-- Do not bundle proprietary Apple firmware without rights and compliance review.
-- Keep user serials, network captures and machine-local logs out of the public repository.
-- Reproducibility target: record ArchISO/package versions, source commit and image checksum. Bit-for-bit reproducibility is a future gate.
+Archive is primary persistent research storage. Use bounded local scratch for preprocessing. Check the mount identity before writing. On disconnect, retain unfinished files locally, report pending transfers and verify checksums before cleanup. Never silently write into an unmounted directory.
 
-## Upstream source references
-- ArchISO: https://wiki.archlinux.org/title/archiso
-- Arch Mac guide: https://wiki.archlinux.org/title/Mac
-- Apple Intel boot chain: https://support.apple.com/guide/security/boot-process-sec5d0fab7c/web
-- T2 device support: https://wiki.t2linux.org/state/
-- T2 wireless notes: https://wiki.t2linux.org/guides/wifi-bluetooth/
-- Asahi project/platform: https://asahilinux.org/docs/
+## Desktop and resource policy
+
+Use the existing dark violet and cyan branding with adjustable terminal transparency and persistent visual alerts. Restore four workspaces in order.
+
+1. **Command** for Heimdall, telemetry and communications.
+2. **Engineering** for source, terminals and builds.
+3. **Compute** for inference and job monitoring.
+4. **Research** for statistics, literature and reports.
+
+Measure idle memory separately from loaded models. Set compilation limits, GPU budgets and scratch quotas from G03 measurements. Keep dashboards interactive on demand while background services start silently.
+
+[Acceptance and release sequence](../ROADMAP.md)
