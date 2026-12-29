@@ -15,3 +15,15 @@ out/
 .env.*
 !.env.example
 .DS_Store
+
+# Private inputs and ephemeral validation
+__pycache__/
+*.pyc
+*.pem
+*.key
+*.p12
+*.tar.gz
+*.tar.zst
+*.nmconnection
+.private/
+work/

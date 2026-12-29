@@ -1,0 +1,38 @@
+{
+  "archives": {
+    "g01": 31,
+    "g02": 24
+  },
+  "inventory": {
+    "desktop-autostart": {
+      "remove: retired customization or redundant Wayland display hook": 6,
+      "replace: use packaged session defaults, review at G04": 15
+    },
+    "mounts": {
+      "replace: kernel or session recreates runtime mount": 25,
+      "retain: protect existing storage, never import host device paths": 9
+    },
+    "packages-all": {
+      "remove: distribution customization": 23,
+      "replace: resolve dependencies afresh, omit unrequested applications": 1661,
+      "retain: provision on demand outside live base": 10,
+      "retain: workstation capability, resolve from signed Arch": 26
+    },
+    "repositories": {
+      "remove: no approved base requirement": 3,
+      "retain: official source": 2
+    },
+    "system-enabled": {
+      "remove: no measured base requirement": 3,
+      "replace: Chrony owns lab time": 1,
+      "replace: provision on-demand NFS with mount identity checks": 1,
+      "replace: upstream activation defaults or explicitly provisioned workload": 35,
+      "retain: workstation infrastructure, audit activation": 8
+    },
+    "user-enabled": {
+      "remove: no measured base requirement": 1,
+      "replace: upstream activation defaults or explicitly provisioned workload": 11,
+      "retain: workstation infrastructure, audit activation": 3
+    }
+  }
+}
