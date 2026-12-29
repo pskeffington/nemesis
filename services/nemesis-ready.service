@@ -1,0 +1,13 @@
+[Unit]
+Description=Check the NEMESIS live environment
+After=systemd-user-sessions.service getty@tty1.service
+Requires=systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/test -d /sys/firmware/efi
+ExecStart=/usr/bin/test -d /run/archiso
+ExecStart=/usr/bin/id nemesis
+ExecStart=/usr/bin/echo NEMESIS_UEFI_LIVE_READY
+StandardOutput=journal+console
+RemainAfterExit=yes

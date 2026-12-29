@@ -13,5 +13,5 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
-      - name: Validate declarative edition and platform model
+      - name: Validate workstation baseline and manifest
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v

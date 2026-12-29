@@ -1,38 +1,14 @@
-name: Nemesis static checks
-
-on:
-  push:
-  pull_request:
-
+name: Workstation source and package resolution
+on: [push, pull_request]
 permissions:
   contents: read
-
 jobs:
-  lint:
+  source:
     runs-on: ubuntu-latest
+    container: archlinux:base-devel
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v5
-      - name: Install ShellCheck
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y shellcheck
-      - name: Validate scripts and manifest
-        run: bash scripts/validate.sh
-
-  archiso-profile:
-    name: Current packaged ArchISO releng contract
-    runs-on: ubuntu-latest
-    container:
-      image: archlinux:base-devel
-    steps:
-      - name: Checkout source
-        uses: actions/checkout@v5
-      - name: Install signed ArchISO package
-        run: pacman -Syu --noconfirm --needed archiso
-      - name: Stage official releng with Nemesis overlay
-        run: bash tests/test-installed-releng.sh
-      - name: Verify MacBook Air staging and field service hardening
-        run: bash tests/test-installed-air-profile.sh
-      - name: Stage Operator edition with a mocked pinned wallpaper asset
-        run: bash tests/test-installed-operator-profile.sh
+      - uses: actions/checkout@v5
+      - run: pacman -Syu --noconfirm --needed python grub
+      - run: bash scripts/validate.sh
+      - run: mkdir -p /tmp/empty-db/local && pacman --dbpath /tmp/empty-db --config archiso/pacman.conf -Sy
+      - run: python3 scripts/workstation.py --dbpath /tmp/empty-db --resolve --stage /tmp/workstation

@@ -1,0 +1,11 @@
+base
+linux
+mkinitcpio
+mkinitcpio-archiso
+btrfs-progs
+cryptsetup
+dosfstools
+e2fsprogs
+networkmanager
+chrony
+nfs-utils
