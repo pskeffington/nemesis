@@ -38,6 +38,7 @@ class Workstation(unittest.TestCase):
                              {'chronyd.service', 'NetworkManager.service', 'nemesis-ready.service'})
             self.assertFalse((dest / 'airootfs/etc/shadow').exists())
             self.assertIn('systemd.gpt_auto=0', (dest / 'grub/grub.cfg').read_text())
+            self.assertEqual((dest / "grub/grub.cfg").read_text().count("systemd.firstboot=no"), 2)
             config = (dest / 'pacman.conf').read_text()
             self.assertIn('SigLevel = Required DatabaseOptional', config)
             self.assertNotIn('Never', config)
