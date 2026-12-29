@@ -8,7 +8,8 @@ jobs:
     container: archlinux:base-devel
     steps:
       - uses: actions/checkout@v5
-      - run: pacman -Syu --noconfirm --needed python grub
+      - run: pacman -Syu --noconfirm --needed python grub shellcheck
       - run: bash scripts/validate.sh
+      - run: shellcheck scripts/*.sh archiso/profiledef.sh
       - run: mkdir -p /tmp/empty-db/local && pacman --dbpath /tmp/empty-db --config archiso/pacman.conf -Sy
       - run: python3 scripts/workstation.py --dbpath /tmp/empty-db --resolve --stage /tmp/workstation
