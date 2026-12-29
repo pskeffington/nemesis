@@ -1,6 +1,6 @@
 # G00 · Reference workstation
 
-Operator reports received 2026-12-28. Capture date unknown. These values describe the existing installation. Independent review and Nemesis validation remain pending.
+Operator reports received 2026-12-28. Capture date unknown. These values describe the existing installation. G00 inventory accepted. Nemesis runtime validation remains pending.
 
 | Component | Reported value |
 | --- | --- |
@@ -45,11 +45,11 @@ Preserve both disks and the existing encryption layout. The NVMe mount role rema
 
 - findmnt and lsblk agree on device 8:1. The 300 MiB VFAT partition /dev/sda1 is mounted at /boot/efi. Root and /home use Btrfs subvolumes /@ and /@home respectively. No separate /boot mount was reported.
 - bootctl reports GRUB 2.16 and Secure Boot disabled. efibootmgr reports BootCurrent 0000 and BootOrder 0000,0003,0004.
-- Both /EFI/Garuda/grubx64.efi and /EFI/boot/bootx64.efi exist on the mounted EFI partition. The capture omitted the Boot0000 entry because the awk condition evaluated 0000 as false. File presence cannot identify the selected path.
+- Both /EFI/Garuda/grubx64.efi and /EFI/boot/bootx64.efi exist on the mounted EFI partition. The operator supplied the missing entry with the disk descriptor redacted. `Boot0000* Garuda HD(REDACTED)/\EFI\GARUDA\GRUBX64.EFI` matches the Garuda file after normalizing case and separators. The firmware entry selects GRUB directly.
 - The G502 HERO mouse and keyboard interfaces and both DasKeyboard events show hid-generic and usbhid bindings through USB and xhci_hcd in sysfs. The loaded module list alone does not establish device ownership.
 
-## Acceptance pending
+## G00 accepted · 2026-12-28
 
-Independent evidence review passed hardware coverage and redaction. The remaining [G00](../ROADMAP.md) check is to capture the active firmware entry's EFI path and reconcile it with the file inventory. Keep kernel selection pending. Driver binding alone does not verify connectivity or inference acceleration.
+The platform inventory passed independent coverage and redaction review. The follow-up efibootmgr entry resolves the last path question against BootCurrent 0000. [G01](../ROADMAP.md) can proceed. No machine changes or rollback were needed. Driver binding alone does not verify connectivity or inference acceleration.
 
 Confirm the display mode on the candidate build at G04. Benchmark the actual inference backend at G06. RADV reporting alone cannot establish Qwen acceleration.

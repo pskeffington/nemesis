@@ -1,6 +1,6 @@
 # Nemesis contributor contract
 
-MODE: `REPO_FOUNDATION`. Work only on the single older x86_64 Arch workstation profile. Read README.md, docs/ARCHITECTURE.md, ROADMAP.md, docs/FOUNDATION_PRIORITY_PLAN.md and codex/PASS_QUEUE.md. G00 inventory preparation is next. Mac, Air, Operator, rescue editions and associated issues are historical. Preserve existing build inputs until the coordinated G02 migration.
+MODE: `REPO_FOUNDATION`. Work only on the single older x86_64 Arch workstation profile. Read README.md, docs/ARCHITECTURE.md, ROADMAP.md, docs/FOUNDATION_PRIORITY_PLAN.md and codex/PASS_QUEUE.md. G00 inventory accepted. G01 installation baseline is next. Mac, Air, Operator, rescue editions and associated issues are historical. Preserve existing build inputs until the coordinated G02 migration.
 
 Repository source and ordinary hosted source checks are in scope. No machine access, privileged builds, VM runs, media writes or deployment without separate authorization under codex/HANDOFF_CONTRACT.md. Prior F02-V01 permission does not transfer to workstation builds. Preserve independent review, existing PRs and third-party licensing.
 

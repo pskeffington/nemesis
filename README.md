@@ -2,7 +2,7 @@
 
 Nemesis targets one machine, the existing older x86_64 Arch workstation. One package manifest, one configuration and one recovery-capable image serve engineering, research, local AI and lab operations.
 
-**Planning stage · G00 pending · deployment on hold.** The [Garuda workstation inventory](docs/G00_WORKSTATION.md) is partial. Hardware, driver compatibility and performance remain unverified. No workstation image has been accepted.
+**G00 accepted · G01 open · deployment on hold.** The [Garuda workstation inventory](docs/G00_WORKSTATION.md) establishes the reference hardware. Candidate image compatibility and performance remain unverified.
 
 - [Architecture](docs/ARCHITECTURE.md) defines the workstation and its dependencies.
 - [Roadmap](ROADMAP.md) defines G00–G09 and the evidence required for acceptance.
